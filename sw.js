@@ -1,16 +1,12 @@
-/* C-172 W&B service worker — offline app shell cache */
-const CACHE = "c172wb-v50";
+/* DA42 W&B service worker — offline app shell cache */
+const CACHE = "da42wb-v2";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./wb-form.jpg",
-  "./perf-form.jpg",
-  "./nav-form.jpg",
+  "./icon-180.png",
   "./icon-192.png",
-  "./icon-512.png",
-  "./icon-512-maskable.png",
-  "./apple-touch-icon.png"
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", e => {
@@ -19,7 +15,7 @@ self.addEventListener("install", e => {
 
 self.addEventListener("activate", e => {
   e.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith("da42wb") && k !== CACHE).map(k => caches.delete(k))))
           .then(() => self.clients.claim())
   );
 });
